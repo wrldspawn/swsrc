@@ -195,6 +195,15 @@ function SWEP:CS_FireBullet(vecSrc, shootAngles, flDistance, iPenetration, iBull
 		-- we didn't hit anything, stop tracing shoot
 		if tr.Fraction == 1 then break end
 
+
+		if tr.Entity:IsValid() and owner:GetCustomCollisionCheck() and tr.Entity:GetCustomCollisionCheck() and hook.Run("ShouldCollide", owner, tr.Entity) == false then
+			-- retrace...
+			table.insert(traceData.filter, tr.Entity)
+			util.TraceLine(traceData)
+
+			if tr.Fraction == 1 then break end
+		end
+
 		if lastPlayerHit:IsPlayer() then
 			lastPlayerHit = tr.Entity
 		elseif tr.Entity.IsSWCSShield then

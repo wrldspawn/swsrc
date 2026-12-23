@@ -371,6 +371,10 @@ function SWEP:SwingOrStab(bStab)
 
 	local bDidHit = tr.Fraction < 1
 
+	if tr.Entity:IsValid() and owner:GetCustomCollisionCheck() and tr.Entity:GetCustomCollisionCheck() and hook.Run("ShouldCollide", owner, tr.Entity) == false then
+		bDidHit = false
+	end
+
 	local bFirstSwing = self:GetNextPrimaryFire() + 0.4 < CurTime()
 
 	local fPrimDelay, fSecDelay
